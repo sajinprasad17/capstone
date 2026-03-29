@@ -1,0 +1,38 @@
+export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+
+
+ Register:
+POST →http://localhost:8080/api/students/register
+{
+  "name": "Sanjay",
+  "email": "sanjay@test.com",
+  "password": "1234",
+  "department": "CSE",
+  "semester": 5
+}
+
+Submit Subjects:
+POST → http://localhost:8080/api/subjects/submit/1
+[
+  {
+    "subjectName": "Data Structures",
+    "attendancePercentage": 60,
+    "internalMarks": 35
+  },
+  {
+    "subjectName": "DBMS",
+    "attendancePercentage": 80,
+    "internalMarks": 72
+  },
+  {
+    "subjectName": "Operating Systems",
+    "attendancePercentage": 45,
+    "internalMarks": 28
+  }
+]
+
+Calculate Risk:
+GET → http://localhost:8080/api/risk/calculate/1
+
+Get Gemini Suggestions:
+GET → http://localhost:8080/api/suggest/1
